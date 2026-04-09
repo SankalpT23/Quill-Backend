@@ -20,8 +20,10 @@ public class PostResponse {
     private String content;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
+    private String imageUrl;
 
     private String userName;
+    private String userEmail;
     private List<Tag> tags;
 
 }

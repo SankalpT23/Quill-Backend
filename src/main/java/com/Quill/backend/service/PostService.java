@@ -47,6 +47,7 @@ public class PostService {
         post.setContent(postRequest.getContent());
         post.setCreatedAt(LocalDateTime.now());
         post.setUpdatedAt(LocalDateTime.now());
+        post.setImageUrl(postRequest.getImageUrl());
         post.setUser(currentUser);
 
         List<Tag>  tags = new ArrayList<>();
@@ -67,8 +68,10 @@ public class PostService {
                 .title(save.getTitle())
                 .content(save.getContent())
                 .createdAt(save.getCreatedAt())
+                .imageUrl(save.getImageUrl())
                 .updatedAt(save.getUpdatedAt())
                 .userName(save.getUser().getUsername())
+                .userEmail(save.getUser().getEmail())
                 .tags(save.getTags())
                 .build();
     }
@@ -85,6 +88,7 @@ public class PostService {
         post.setTitle(postRequest.getTitle());
         post.setContent(postRequest.getContent());
         post.setUpdatedAt(LocalDateTime.now());
+        post.setImageUrl(postRequest.getImageUrl());
         List<Tag>  tags = new ArrayList<>();
         for (String tagName : postRequest.getTags()) { // For Each tag we are getting from Request
             Tag tag = tagRepository.findByName(tagName).orElseGet(() -> { //Is The tag Exist In Db then use that only otherwise,
@@ -104,8 +108,10 @@ public class PostService {
                 .title(save.getTitle())
                 .content(save.getContent())
                 .createdAt(save.getCreatedAt())
+                .imageUrl(save.getImageUrl())
                 .updatedAt(save.getUpdatedAt())
                 .userName(save.getUser().getUsername())
+                .userEmail(save.getUser().getEmail())
                 .tags(save.getTags())
                 .build();
     }
@@ -127,9 +133,11 @@ public class PostService {
                 .id(post.getId())
                 .title(post.getTitle())
                 .content(post.getContent())
+                .imageUrl(post.getImageUrl())
                 .createdAt(post.getCreatedAt())
                 .updatedAt(post.getUpdatedAt())
                 .userName(post.getUser().getUsername())
+                .userEmail(post.getUser().getEmail())
                 .tags(post.getTags())
                 .build());
     }
@@ -141,8 +149,10 @@ public class PostService {
                 .title(post.getTitle())
                 .content(post.getContent())
                 .createdAt(post.getCreatedAt())
+                .imageUrl(post.getImageUrl())
                 .updatedAt(post.getUpdatedAt())
                 .userName(post.getUser().getUsername())
+                .userEmail(post.getUser().getEmail())
                 .tags(post.getTags())
                 .build();
     }
@@ -155,9 +165,11 @@ public class PostService {
                     .id(post.getId())
                     .title(post.getTitle())
                     .content(post.getContent())
+                    .imageUrl(post.getImageUrl())
                     .createdAt(post.getCreatedAt())
                     .updatedAt(post.getUpdatedAt())
                     .userName(post.getUser().getUsername())
+                    .userEmail(post.getUser().getEmail())
                     .tags(post.getTags())
                     .build();
             postResponses.add(postResponse);

@@ -18,6 +18,7 @@ public class PostRequest {
     private String title;
     @NotBlank(message = "Content cannot be empty")
     private String content;
+    private String imageUrl;
 
     @NotEmpty
     @Size(min = 1, message = "At least one tag required")
